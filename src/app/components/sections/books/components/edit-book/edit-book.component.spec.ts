@@ -2,7 +2,6 @@ import { DebugElement } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MockComponents } from 'ng-mocks';
 import { of } from 'rxjs';
 import { BookFormComponent } from 'src/app/components/shared/book-form/book-form.component';
@@ -29,7 +28,7 @@ describe('EditBookComponent', () => {
 
 		TestBed.configureTestingModule({
 			declarations: [EditBookComponent, MockComponents(DialogComponent, BookFormComponent)],
-			imports: [BrowserAnimationsModule, ReactiveFormsModule],
+			imports: [ReactiveFormsModule],
 			providers: [
 				DialogService,
 				{

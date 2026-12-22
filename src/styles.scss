@@ -1,6 +1,7 @@
+@use './assets/css/reset';
+@use './assets/css/variables' as *;
+
 @import url('https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Poppins:wght@400;600;800&display=swap');
-@import './assets/css/reset.scss';
-@import './assets/css/variables.scss';
 
 html {
 	font-size: 100%;

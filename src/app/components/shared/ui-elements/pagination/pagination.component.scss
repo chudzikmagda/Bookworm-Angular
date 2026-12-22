@@ -1,4 +1,4 @@
-@import '../../../../../assets/css/global-styles-components.scss';
+@use '../../../../../assets/css/global-styles-components' as *;
 
 .pagination {
 	&__items {

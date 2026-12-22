@@ -4,7 +4,6 @@ import {
 	Input,
 	Output,
 	EventEmitter,
-	ChangeDetectionStrategy,
 	inject,
 } from '@angular/core';
 import {
@@ -20,12 +19,10 @@ import { InputComponent } from 'src/app/components/shared/ui-elements/input/inpu
 import { BookData } from 'src/app/models/models';
 
 @Component({
-	selector: 'c-search-bar',
-	templateUrl: './search-bar.component.html',
-	styleUrl: './search-bar.component.scss',
-	standalone: true,
-	imports: [ReactiveFormsModule, ButtonComponent, InputComponent],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'c-search-bar',
+    templateUrl: './search-bar.component.html',
+    styleUrl: './search-bar.component.scss',
+    imports: [ReactiveFormsModule, ButtonComponent, InputComponent],
 })
 export class SearchBarComponent implements OnInit {
 	@Input() public books: BookData[] = [];

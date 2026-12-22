@@ -82,13 +82,9 @@ describe('BooksComponent', () => {
 	});
 
 	it('should delete book on delete button click', () => {
-		const tableRowMock: HTMLElement = document.createElement('div');
-		tableRowMock.setAttribute('id', '1');
-
-		component.onDeleteBook(tableRowMock);
+		component.onDeleteBook(1);
 
 		expect(fakeActionsService.deleteBook).toHaveBeenCalled();
-		expect(tableRowMock.id).toBe('1');
 	});
 
 	it('should edit book on edit button click', () => {

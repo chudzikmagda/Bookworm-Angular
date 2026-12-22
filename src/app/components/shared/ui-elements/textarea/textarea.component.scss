@@ -1,4 +1,4 @@
-@import '../../../../../assets/css/global-styles-components.scss';
+@use '../../../../../assets/css/global-styles-components' as *;
 
 $textareaHeight: 192px;
 $textareaFromDesktop: 100%;

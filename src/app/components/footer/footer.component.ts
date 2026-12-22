@@ -1,15 +1,13 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { LogotypeVersion } from '../shared/ui-elements/logotype/models/logotype.models';
 import { GoToTopComponent } from './components/go-to-top/go-to-top.component';
 import { LogotypeComponent } from '../shared/ui-elements/logotype/logotype.component';
 
 @Component({
-	selector: 'c-footer',
-	templateUrl: './footer.component.html',
-	styleUrl: './footer.component.scss',
-	standalone: true,
-	imports: [GoToTopComponent, LogotypeComponent],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'c-footer',
+    templateUrl: './footer.component.html',
+    styleUrl: './footer.component.scss',
+    imports: [GoToTopComponent, LogotypeComponent],
 })
 export class FooterComponent {
 	public readonly LOGOTYPE_VERSION: typeof LogotypeVersion = LogotypeVersion;

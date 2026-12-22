@@ -37,20 +37,14 @@ describe('TableComponent', () => {
 
 	it('should emit deleteBook event on delete button click', () => {
 		const spyEventEmitter: jasmine.Spy = spyOn(component.deleteBook, 'emit');
-		const fakeTableRow: HTMLElement = document.createElement('div');
-		fakeTableRow.id = '1';
+		component.onDeleteBook(1);
 
-		component.onDeleteBook(fakeTableRow);
-
-		expect(spyEventEmitter).toHaveBeenCalledWith(fakeTableRow);
+		expect(spyEventEmitter).toHaveBeenCalledWith(1);
 	});
 
 	it('should emit editBook event on delete button click', () => {
 		const spyEventEmitter: jasmine.Spy = spyOn(component.editBook, 'emit');
-		const fakeTableRow: HTMLElement = document.createElement('div');
-		fakeTableRow.id = '1';
-
-		component.onEditBook(fakeTableRow);
+		component.onEditBook(1);
 
 		expect(spyEventEmitter).toHaveBeenCalledWith(1);
 	});

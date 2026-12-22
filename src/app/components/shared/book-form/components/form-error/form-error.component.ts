@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
 import { BookFormErrors } from '../../models/book-form.models';
 
@@ -6,8 +6,6 @@ import { BookFormErrors } from '../../models/book-form.models';
 	selector: 'c-form-error',
 	templateUrl: './form-error.component.html',
 	styleUrl: './form-error.component.scss',
-	standalone: true,
-	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormErrorComponent {
 	@Input() public controlName: AbstractControl<string | number, string | number> | null;
