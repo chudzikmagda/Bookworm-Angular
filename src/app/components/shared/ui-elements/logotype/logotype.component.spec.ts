@@ -1,4 +1,4 @@
-import { DebugElement } from '@angular/core';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { LogotypeComponent } from './logotype.component';
@@ -10,7 +10,7 @@ describe('LogotypeComponent', () => {
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			declarations: [LogotypeComponent],
+			imports: [LogotypeComponent],
 		}).compileComponents();
 
 		fixture = TestBed.createComponent(LogotypeComponent);
@@ -23,19 +23,19 @@ describe('LogotypeComponent', () => {
 	});
 
 	it('should create small version of LogotypeComponent', () => {
-		component.version = LogotypeVersion.SMALL;
+		fixture.componentRef.setInput('version', LogotypeVersion.SMALL);
 		fixture.detectChanges();
 
-		const logotype: DebugElement = fixture.debugElement.query(By.css('.logotype'));
+		const logotype: HTMLElement = fixture.debugElement.query(By.css('.logotype')).nativeElement;
 
-		expect(logotype.classes['logotype']).toBeTrue();
-		expect(logotype.classes['logotype__small']).toBeTrue();
+		expect(logotype.classList.contains('logotype')).toBe(true);
+		expect(logotype.classList.contains('logotype__small')).toBe(true);
 	});
 
 	it('should create default version of LogotypeComponent', () => {
-		const logotype: DebugElement = fixture.debugElement.query(By.css('.logotype'));
+		const logotype: HTMLElement = fixture.debugElement.query(By.css('.logotype')).nativeElement;
 
-		expect(logotype.classes['logotype']).toBeTrue();
-		expect(logotype.classes['logotype__small']).not.toBeTrue();
+		expect(logotype.classList.contains('logotype')).toBe(true);
+		expect(logotype.classList.contains('logotype__small')).toBe(false);
 	});
 });

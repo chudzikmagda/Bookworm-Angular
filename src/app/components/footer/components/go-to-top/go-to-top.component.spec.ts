@@ -1,18 +1,20 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ButtonComponent } from 'src/app/components/shared/ui-elements/button/button.component';
 import { ActionsService } from 'src/app/services/actions/actions.service';
 import { GoToTopComponent } from './go-to-top.component';
+import { vi } from 'vitest';
 
 describe('GoToTopComponent', () => {
 	let component: GoToTopComponent;
 	let fixture: ComponentFixture<GoToTopComponent>;
-	let fakeActionService: jasmine.SpyObj<ActionsService>;
+	let fakeActionService: { scrollToTheId: ReturnType<typeof vi.fn> };
 
 	beforeEach(() => {
-		fakeActionService = jasmine.createSpyObj('ActionsService', ['scrollToTheId']);
+		fakeActionService = { scrollToTheId: vi.fn() };
 
 		TestBed.configureTestingModule({
-			declarations: [GoToTopComponent, ButtonComponent],
+			imports: [GoToTopComponent, ButtonComponent],
 			providers: [{ provide: ActionsService, useValue: fakeActionService }],
 		}).compileComponents();
 
@@ -26,14 +28,8 @@ describe('GoToTopComponent', () => {
 	});
 
 	it('should scroll to top', () => {
-		window.scroll({
-			top: 100,
-			left: 0,
-		});
-		fixture.detectChanges();
-
 		component.goToTop();
 
-		expect(window.scrollY).toEqual(0);
+		expect(fakeActionService.scrollToTheId).toHaveBeenCalledWith('header');
 	});
 });

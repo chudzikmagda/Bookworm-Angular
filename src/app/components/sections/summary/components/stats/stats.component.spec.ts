@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { StatsComponent } from './stats.component';
@@ -8,7 +9,7 @@ describe('StatsComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [StatsComponent],
+			imports: [StatsComponent],
 		}).compileComponents();
 	});
 

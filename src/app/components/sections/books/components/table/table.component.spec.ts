@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TableComponent } from './table.component';
 import { BookData } from 'src/app/models/models';
@@ -5,6 +6,7 @@ import { By } from '@angular/platform-browser';
 import { MockComponents } from 'ng-mocks';
 import { TableCellComponent } from 'src/app/components/shared/ui-elements/table-cell/table-cell.component';
 import { ButtonComponent } from 'src/app/components/shared/ui-elements/button/button.component';
+import { vi } from 'vitest';
 
 describe('TableComponent', () => {
 	let component: TableComponent;
@@ -12,7 +14,7 @@ describe('TableComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [TableComponent, MockComponents(TableCellComponent, ButtonComponent)],
+			imports: [TableComponent, MockComponents(TableCellComponent, ButtonComponent)],
 		}).compileComponents();
 	});
 
@@ -36,14 +38,14 @@ describe('TableComponent', () => {
 	});
 
 	it('should emit deleteBook event on delete button click', () => {
-		const spyEventEmitter: jasmine.Spy = spyOn(component.deleteBook, 'emit');
+		const spyEventEmitter = vi.spyOn(component.deleteBook, 'emit');
 		component.onDeleteBook(1);
 
 		expect(spyEventEmitter).toHaveBeenCalledWith(1);
 	});
 
 	it('should emit editBook event on delete button click', () => {
-		const spyEventEmitter: jasmine.Spy = spyOn(component.editBook, 'emit');
+		const spyEventEmitter = vi.spyOn(component.editBook, 'emit');
 		component.onEditBook(1);
 
 		expect(spyEventEmitter).toHaveBeenCalledWith(1);

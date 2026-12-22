@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BestBookComponent } from './best-book.component';
 import { BookData } from 'src/app/models/models';
@@ -10,7 +11,7 @@ describe('BestBookComponent', () => {
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			declarations: [BestBookComponent],
+			imports: [BestBookComponent],
 		}).compileComponents();
 
 		fixture = TestBed.createComponent(BestBookComponent);

@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FormErrorComponent } from './form-error.component';
@@ -8,7 +9,7 @@ describe('FormErrorComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ FormErrorComponent ]
+      imports: [ FormErrorComponent ]
     })
     .compileComponents();
 

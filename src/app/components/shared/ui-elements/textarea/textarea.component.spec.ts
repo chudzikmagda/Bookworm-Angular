@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { DebugElement } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -9,7 +10,7 @@ describe('TextareaComponent', () => {
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			declarations: [TextareaComponent],
+			imports: [TextareaComponent],
 		}).compileComponents();
 
 		fixture = TestBed.createComponent(TextareaComponent);
@@ -31,17 +32,17 @@ describe('TextareaComponent', () => {
 
 	it('should set label for textarea', () => {
 		const label = 'Test label';
-		component.label = label;
+		fixture.componentRef.setInput('label', label);
 		fixture.detectChanges();
 
 		const textareaLabel = fixture.debugElement.query(By.css('.textarea-label'));
 
-		expect(textareaLabel.nativeElement.innerText).toEqual(label);
+		expect(textareaLabel.nativeElement.textContent.trim()).toEqual(label);
 	});
 
 	it('should set placeholder for textarea', () => {
 		const placeholder = 'Test placeholder';
-		component.placeholder = placeholder;
+		fixture.componentRef.setInput('placeholder', placeholder);
 		fixture.detectChanges();
 
 		const textarea: DebugElement = fixture.debugElement.query(By.css('.textarea'));
@@ -50,20 +51,20 @@ describe('TextareaComponent', () => {
 	});
 
 	it('should set textarea as required field', () => {
-		component.required = true;
+		fixture.componentRef.setInput('required', true);
 		fixture.detectChanges();
 
 		const textarea: DebugElement = fixture.debugElement.query(By.css('.textarea'));
 
-		expect(textarea.nativeElement.required).toBeTrue();
+		expect(textarea.nativeElement.required).toBe(true);
 	});
 
 	it('should disable textarea', () => {
-		component.setDisabledState(true);
+		fixture.componentRef.setInput('disabled', true);
 		fixture.detectChanges();
 
 		const textarea: DebugElement = fixture.debugElement.query(By.css('.textarea'));
 
-		expect(textarea.nativeElement.disabled).toBeTrue();
+		expect(textarea.nativeElement.disabled).toBe(true);
 	});
 });

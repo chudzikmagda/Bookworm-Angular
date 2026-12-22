@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { MockComponents } from 'ng-mocks';
@@ -9,6 +10,7 @@ import { FormErrorComponent } from './components/form-error/form-error.component
 import { By } from '@angular/platform-browser';
 import { DebugElement } from '@angular/core';
 import { BookForm } from './models/book-form.models';
+import { vi } from 'vitest';
 
 describe('BookFormComponent', () => {
 	let component: BookFormComponent;
@@ -16,18 +18,18 @@ describe('BookFormComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [
+			imports: [
 				BookFormComponent,
 				MockComponents(ButtonComponent, InputComponent, FormErrorComponent, TextareaComponent),
+				ReactiveFormsModule,
 			],
-			imports: [ReactiveFormsModule],
 		}).compileComponents();
 
 		fixture = TestBed.createComponent(BookFormComponent);
 		component = fixture.componentInstance;
-		component.bookFormTitle = 'Add a new book';
-		component.submitButtonCopy = 'Add a new book';
-		component.bookForm = bookForm();
+		fixture.componentRef.setInput('bookFormTitle', 'Add a new book');
+		fixture.componentRef.setInput('submitButtonCopy', 'Add a new book');
+		fixture.componentRef.setInput('bookForm', bookForm());
 		fixture.detectChanges();
 	});
 
@@ -36,10 +38,11 @@ describe('BookFormComponent', () => {
 	});
 
 	it('should create form', () => {
-		const heading: string = fixture.debugElement.query(By.css('.book-form__heading')).nativeElement
-			.innerText;
+		const heading: string = fixture.debugElement
+			.query(By.css('.book-form__heading'))
+			.nativeElement.textContent.trim();
 		const submitButton: string = fixture.debugElement.queryAll(By.directive(ButtonComponent))[1]
-			.nativeElement.innerText;
+			.nativeElement.textContent.trim();
 		const form: DebugElement = fixture.debugElement.query(By.css('form'));
 
 		expect(heading).toBe('Add a new book');
@@ -48,7 +51,7 @@ describe('BookFormComponent', () => {
 	});
 
 	it('should emit a bookSubmit event with data when submit button is clicked', () => {
-		const spyEventEmitter: jasmine.Spy = spyOn(component.bookSubmit, 'emit');
+		const spyEventEmitter = vi.spyOn(component.bookSubmit, 'emit');
 
 		component.onBookSubmit();
 
