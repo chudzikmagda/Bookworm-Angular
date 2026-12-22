@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { DebugElement } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -9,7 +10,7 @@ describe('InputComponent', () => {
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			declarations: [InputComponent],
+			imports: [InputComponent],
 		}).compileComponents();
 
 		fixture = TestBed.createComponent(InputComponent);
@@ -31,17 +32,17 @@ describe('InputComponent', () => {
 
 	it('should set label for input', () => {
 		const label = 'Test label';
-		component.label = label;
+		fixture.componentRef.setInput('label', label);
 		fixture.detectChanges();
 
 		const textareaLabel = fixture.debugElement.query(By.css('.input-label'));
 
-		expect(textareaLabel.nativeElement.innerText).toEqual(label);
+		expect(textareaLabel.nativeElement.textContent.trim()).toEqual(label);
 	});
 
 	it('should set placeholder for input', () => {
 		const placeholder = 'Test placeholder';
-		component.placeholder = placeholder;
+		fixture.componentRef.setInput('placeholder', placeholder);
 		fixture.detectChanges();
 
 		const input: DebugElement = fixture.debugElement.query(By.css('.input'));
@@ -50,20 +51,20 @@ describe('InputComponent', () => {
 	});
 
 	it('should set input as required field', () => {
-		component.required = true;
+		fixture.componentRef.setInput('required', true);
 		fixture.detectChanges();
 
 		const input: DebugElement = fixture.debugElement.query(By.css('.input'));
 
-		expect(input.nativeElement.required).toBeTrue();
+		expect(input.nativeElement.required).toBe(true);
 	});
 
 	it('should disable input', () => {
-		component.setDisabledState(true);
+		fixture.componentRef.setInput('disabled', true);
 		fixture.detectChanges();
 
 		const input: DebugElement = fixture.debugElement.query(By.css('.input'));
 
-		expect(input.nativeElement.disabled).toBeTrue();
+		expect(input.nativeElement.disabled).toBe(true);
 	});
 });

@@ -1,4 +1,4 @@
-import { Component, Input, Optional, Self } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import { ControlValueAccessor, NgControl } from '@angular/forms';
 
 @Component({
@@ -14,12 +14,9 @@ export class InputComponent implements ControlValueAccessor {
 	@Input() public required: true | false = false;
 	@Input() public type: string;
 	public value = '';
+	private readonly ngControl: NgControl | null = inject(NgControl, { self: true, optional: true });
 
-	constructor(
-		@Self()
-		@Optional()
-		private readonly ngControl: NgControl
-	) {
+	constructor() {
 		if (this.ngControl) {
 			this.ngControl.valueAccessor = this;
 		}

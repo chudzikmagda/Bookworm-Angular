@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
@@ -11,7 +12,7 @@ describe('ButtonComponent', () => {
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			declarations: [ButtonComponent],
+			imports: [ButtonComponent],
 		}).compileComponents();
 
 		fixture = TestBed.createComponent(ButtonComponent);
@@ -25,47 +26,37 @@ describe('ButtonComponent', () => {
 	});
 
 	it('should create primary button', () => {
-		component.variant = ButtonVariant.PRIMARY;
+		fixture.componentRef.setInput('variant', ButtonVariant.PRIMARY);
 		fixture.detectChanges();
 
-		component.setClasses();
-
-		expect(button).toHaveClass('btn--primary');
+		expect(button.classList.contains('btn--primary')).toBe(true);
 	});
 
 	it('should create primary-outline button', () => {
-		component.variant = ButtonVariant.PRIMARY_OUTLINE;
+		fixture.componentRef.setInput('variant', ButtonVariant.PRIMARY_OUTLINE);
 		fixture.detectChanges();
 
-		component.setClasses();
-
-		expect(button).toHaveClass('btn--primary-outline');
+		expect(button.classList.contains('btn--primary-outline')).toBe(true);
 	});
 
 	it('should create secondary button', () => {
-		component.variant = ButtonVariant.SECONDARY;
+		fixture.componentRef.setInput('variant', ButtonVariant.SECONDARY);
 		fixture.detectChanges();
 
-		component.setClasses();
-
-		expect(button).toHaveClass('btn--secondary');
+		expect(button.classList.contains('btn--secondary')).toBe(true);
 	});
 
 	it('should create secondary-outline button', () => {
-		component.variant = ButtonVariant.SECONDARY_OUTLINE;
+		fixture.componentRef.setInput('variant', ButtonVariant.SECONDARY_OUTLINE);
 		fixture.detectChanges();
 
-		component.setClasses();
-
-		expect(button).toHaveClass('btn--secondary-outline');
+		expect(button.classList.contains('btn--secondary-outline')).toBe(true);
 	});
 
 	it('should create icon button', () => {
-		component.variant = ButtonVariant.ICON;
+		fixture.componentRef.setInput('variant', ButtonVariant.ICON);
 		fixture.detectChanges();
 
-		component.setClasses();
-
-		expect(button).toHaveClass('btn--icon');
+		expect(button.classList.contains('btn--icon')).toBe(true);
 	});
 });

@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { BehaviorSubject } from 'rxjs';
@@ -6,23 +7,25 @@ import { ActionsService } from 'src/app/services/actions/actions.service';
 import { StateService } from 'src/app/services/state/state.service';
 
 import { MotivateQuoteComponent } from './motivational-quote.component';
+import { vi } from 'vitest';
 
 describe('MotivateQuoteComponent', () => {
 	let component: MotivateQuoteComponent;
 	let fixture: ComponentFixture<MotivateQuoteComponent>;
-	let fakeActionsService: jasmine.SpyObj<ActionsService>;
-	let fakeStateService: jasmine.SpyObj<StateService>;
-	let fakeQuote$ = new BehaviorSubject<Quote>({} as Quote);
+	let fakeActionsService: { getSectionQuoteFormApi: ReturnType<typeof vi.fn> };
+	let fakeStateService: { getSectionQuote: ReturnType<typeof vi.fn> };
+	const fakeQuote$ = new BehaviorSubject<Quote>({} as Quote);
 
 	beforeEach(() => {
-		fakeActionsService = jasmine.createSpyObj('ActionsService', ['getSectionQuoteFormApi']);
+		fakeActionsService = { getSectionQuoteFormApi: vi.fn() };
 
-		fakeStateService = jasmine.createSpyObj('StateService', ['getSectionQuote']);
+		fakeStateService = { getSectionQuote: vi.fn() };
 
 		fakeQuote$.next(fakeQuoteMock());
+		fakeStateService.getSectionQuote.mockReturnValue(fakeQuote$);
 
 		TestBed.configureTestingModule({
-			declarations: [MotivateQuoteComponent],
+			imports: [MotivateQuoteComponent],
 			providers: [
 				{
 					provide: ActionsService,
@@ -44,8 +47,8 @@ describe('MotivateQuoteComponent', () => {
 		expect(component).toBeTruthy();
 	});
 
-	it('should set section name', () => {
-		component.quote$ = fakeQuote$;
+	it('should set section name', async () => {
+		await fixture.whenStable();
 		fixture.detectChanges();
 		const section: HTMLDivElement = fixture.debugElement.query(
 			By.css('.section--motivational-quote')
@@ -54,13 +57,11 @@ describe('MotivateQuoteComponent', () => {
 		expect(section.id).toEqual(SectionNames.MOTIVATIONAL_QUOTE);
 	});
 
-	it('should load quote on init', done => {
-		component.quote$ = fakeQuote$;
-
+	it('should load quote on init', async () => {
+		await fixture.whenStable();
 		component.quote$.subscribe((data: Quote) => {
 			expect(data).toEqual(fakeQuoteMock());
 		});
-		done();
 		expect(fakeActionsService.getSectionQuoteFormApi).toHaveBeenCalledTimes(1);
 		expect(fakeStateService.getSectionQuote).toHaveBeenCalled();
 	});

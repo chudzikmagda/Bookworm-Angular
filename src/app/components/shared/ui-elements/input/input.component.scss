@@ -10,7 +10,11 @@ $inputWidthFromDesktop: 100%;
 }
 
 .input-label {
-	margin-bottom: 8px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	width: 100%;
+	gap: 8px;
 }
 
 .input {

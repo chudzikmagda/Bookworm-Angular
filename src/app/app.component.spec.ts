@@ -1,11 +1,11 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { AppComponent } from './app.component';
 import { ActionsService } from './services/actions/actions.service';
-import { Spectator, createComponentFactory } from '@ngneat/spectator';
-import { MockProvider } from 'ng-mocks';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
-import { fakeAsync, tick } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { BookData } from './models/models';
+import { vi } from 'vitest';
 
 const bookDataMock = (): BookData[] => {
 	return [
@@ -23,26 +23,22 @@ const bookDataMock = (): BookData[] => {
 };
 
 const mockActionsService = {
-	getBookListFromApi: jasmine.createSpy().and.returnValue(of(bookDataMock())),
+	getBookListFromApi: vi.fn().mockReturnValue(of(bookDataMock())),
 };
 
 describe('AppComponent', () => {
-	let spectator: Spectator<AppComponent>;
+	let fixture: ComponentFixture<AppComponent>;
 
-	const createComponent = createComponentFactory({
-		component: AppComponent,
-		providers: [
-			provideRouter([]),
-			MockProvider(ActionsService, mockActionsService),
-		],
+	beforeEach(async () => {
+		await TestBed.configureTestingModule({
+			imports: [AppComponent],
+			providers: [provideRouter([]), { provide: ActionsService, useValue: mockActionsService }],
+		}).compileComponents();
+		fixture = TestBed.createComponent(AppComponent);
+		fixture.detectChanges();
 	});
 
-	beforeEach(() => {
-		spectator = createComponent();
-	});
-
-	it('should load sample books on init', fakeAsync(() => {
-		tick();
+	it('should load sample books on init', () => {
 		expect(mockActionsService.getBookListFromApi).toHaveBeenCalledTimes(1);
-	}));
+	});
 });

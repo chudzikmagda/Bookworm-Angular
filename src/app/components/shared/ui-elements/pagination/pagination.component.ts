@@ -47,7 +47,7 @@ export class PaginationComponent implements OnChanges {
 
 	private getPages(current: number, total: number): number[] {
 		if (total <= 8) {
-			return [...Array(total).keys()].map(x => ++x);
+			return [...Array(total).keys()].map(x => x + 1);
 		}
 
 		if (current > 5) {

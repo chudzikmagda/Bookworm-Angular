@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PaginationComponent } from './pagination.component';
@@ -10,7 +11,7 @@ describe('PaginationComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [PaginationComponent, MockComponent(ButtonComponent)],
+			imports: [PaginationComponent, MockComponent(ButtonComponent)],
 		}).compileComponents();
 	});
 

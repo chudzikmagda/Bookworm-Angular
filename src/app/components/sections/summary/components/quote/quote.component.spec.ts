@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { Quote } from 'src/app/models/models';
@@ -10,14 +11,14 @@ describe('QuoteComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [QuoteComponent],
+			imports: [QuoteComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
 		fixture = TestBed.createComponent(QuoteComponent);
 		component = fixture.componentInstance;
-		component.quote = fakeQuote();
+		fixture.componentRef.setInput('quote', fakeQuote());
 		fixture.detectChanges();
 	});
 
@@ -27,14 +28,14 @@ describe('QuoteComponent', () => {
 
 	it('should display a quote content', () => {
 		const quoteContent: string = fixture.debugElement.query(By.css('.quote__paragraph')).nativeElement
-			.innerText;
+			.textContent.trim();
 
 		expect(quoteContent).toBe(fakeQuote().content);
 	});
 
 	it('should display an author of quote', () => {
 		const quoteAuthor: string = fixture.debugElement.query(By.css('.quote__source')).nativeElement
-			.innerText;
+			.textContent.trim();
 
 		expect(quoteAuthor).toBe('— ' + fakeQuote().author + ' —');
 	});

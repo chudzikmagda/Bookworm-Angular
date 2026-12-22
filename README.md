@@ -6,7 +6,7 @@ Angular standalone application that helps the users collect and manage data abou
 
 Angular 22, TypeScript, HTML, SASS, BEM.
 
-Unit tests: Jasmine, ng-mocks, Spectator.
+Unit tests: Vitest and ng-mocks.
 
 <br>
 

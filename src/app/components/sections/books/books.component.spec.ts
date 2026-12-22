@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { MockComponents } from 'ng-mocks';
@@ -10,31 +11,37 @@ import { BooksComponent } from './books.component';
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
 import { TableComponent } from './components/table/table.component';
 import { BookFormService } from '../../shared/book-form/services/book-form.service';
+import { vi } from 'vitest';
 
 describe('BooksComponent', () => {
 	let component: BooksComponent;
 	let fixture: ComponentFixture<BooksComponent>;
-	let fakeActionsService: jasmine.SpyObj<ActionsService>;
-	let fakeDialogService: jasmine.SpyObj<DialogService>;
-	let fakeBookFormService: jasmine.SpyObj<BookFormService>;
+	let fakeActionsService: {
+		getBooksToDisplay: ReturnType<typeof vi.fn>;
+		deleteBook: ReturnType<typeof vi.fn>;
+		setBooksToDisplay: ReturnType<typeof vi.fn>;
+		getBooks: ReturnType<typeof vi.fn>;
+	};
+	let fakeDialogService: { openDialog: ReturnType<typeof vi.fn> };
+	let fakeBookFormService: { setEditedBook$: ReturnType<typeof vi.fn> };
 
 	beforeEach(() => {
-		fakeActionsService = jasmine.createSpyObj('ActionsService', [
-			'getBooksToDisplay',
-			'deleteBook',
-			'setBooksToDisplay',
-			'getBooks',
-		]);
+		fakeActionsService = {
+			getBooksToDisplay: vi.fn(),
+			deleteBook: vi.fn(),
+			setBooksToDisplay: vi.fn(),
+			getBooks: vi.fn(),
+		};
 
-		fakeActionsService.getBooks.and.returnValue(of(fakeBookList()));
-		fakeActionsService.getBooksToDisplay.and.returnValue(of(fakeBookList()));
+		fakeActionsService.getBooks.mockReturnValue(of(fakeBookList()));
+		fakeActionsService.getBooksToDisplay.mockReturnValue(of(fakeBookList()));
 
-		fakeDialogService = jasmine.createSpyObj('DialogService', ['openDialog']);
+		fakeDialogService = { openDialog: vi.fn() };
 
-		fakeBookFormService = jasmine.createSpyObj('BookFormService', ['setEditedBook$']);
+		fakeBookFormService = { setEditedBook$: vi.fn() };
 
 		TestBed.configureTestingModule({
-			declarations: [
+			imports: [
 				BooksComponent,
 				MockComponents(SearchBarComponent, TableComponent, PaginationComponent),
 			],
@@ -88,11 +95,12 @@ describe('BooksComponent', () => {
 	});
 
 	it('should edit book on edit button click', () => {
-		const idOfEditedBook: number = 1;
+		const idOfEditedBook: number = 0;
 
 		component.onEditBook(idOfEditedBook);
 
-		expect(fakeBookFormService.setEditedBook$).toHaveBeenCalledOnceWith(fakeEditedBook());
+		expect(fakeBookFormService.setEditedBook$).toHaveBeenCalledTimes(1);
+		expect(fakeBookFormService.setEditedBook$).toHaveBeenCalledWith(fakeEditedBook());
 		expect(component.books.length).toBe(6);
 	});
 

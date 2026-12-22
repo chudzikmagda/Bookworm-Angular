@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { SummaryComponent } from './summary.component';
@@ -9,26 +10,30 @@ import { LastAddedBookComponent } from './components/last-added-book/last-added-
 import { ActionsService } from 'src/app/services/actions/actions.service';
 import { StateService } from 'src/app/services/state/state.service';
 import { RouterTestingModule } from '@angular/router/testing';
-import { BehaviorSubject, of, tap } from 'rxjs';
+import { BehaviorSubject, of } from 'rxjs';
 import { BookData, Quote, SectionNames } from 'src/app/models/models';
+import { vi } from 'vitest';
 
 describe('SummaryComponent', () => {
 	let component: SummaryComponent;
 	let fixture: ComponentFixture<SummaryComponent>;
-	let fakeActionsService: jasmine.SpyObj<ActionsService>;
-	let fakeStateService: jasmine.SpyObj<StateService>;
-	let fakeQuote$ = new BehaviorSubject<Quote>({} as Quote);
+	let fakeActionsService: {
+		getSummaryQuoteFormApi: ReturnType<typeof vi.fn>;
+		getBooks: ReturnType<typeof vi.fn>;
+	};
+	let fakeStateService: { getSummaryQuote: ReturnType<typeof vi.fn> };
+	const fakeQuote$ = new BehaviorSubject<Quote>({} as Quote);
 
 	beforeEach(() => {
-		fakeActionsService = jasmine.createSpyObj('ActionsService', ['getSummaryQuoteFormApi', 'getBooks']);
+		fakeActionsService = { getSummaryQuoteFormApi: vi.fn(), getBooks: vi.fn() };
 
-		fakeStateService = jasmine.createSpyObj('StateService', ['getSummaryQuote']);
+		fakeStateService = { getSummaryQuote: vi.fn() };
 
 		fakeQuote$.next(fakeQuoteMock());
 
 		TestBed.configureTestingModule({
-			imports: [RouterTestingModule],
-			declarations: [
+			imports: [
+				RouterTestingModule,
 				SummaryComponent,
 				MockComponents(StatsComponent, BestBookComponent, QuoteComponent, LastAddedBookComponent),
 			],
@@ -44,7 +49,7 @@ describe('SummaryComponent', () => {
 			],
 		}).compileComponents();
 
-		fakeActionsService.getBooks.and.returnValue(of(fakeBookList()));
+		fakeActionsService.getBooks.mockReturnValue(of(fakeBookList()));
 
 		fixture = TestBed.createComponent(SummaryComponent);
 		component = fixture.componentInstance;
@@ -67,13 +72,12 @@ describe('SummaryComponent', () => {
 		expect(fakeActionsService.getBooks).toHaveBeenCalledTimes(1);
 	});
 
-	it('should set quote on component init', done => {
+	it('should set quote on component init', () => {
 		component.quote$ = fakeQuote$;
 
 		component.quote$.subscribe((data: Quote | null) => {
 			expect(data).toEqual(fakeQuoteMock());
 		});
-		done();
 		expect(fakeStateService.getSummaryQuote).toHaveBeenCalled();
 	});
 

@@ -1,14 +1,16 @@
 <div class="input-wrapper">
-	<label class="input-label">{{ label }}</label>
-	<input
-		[type]="type || 'type'"
-		[value]="value"
-		[placeholder]="placeholder"
-		[disabled]="disabled"
-		[required]="required"
-		(input)="onChange(input.value)"
-		(blur)="onTouched()"
-		class="input"
-		[class]="class"
-		#input />
+	<label class="input-label">
+		{{ label }}
+		<input
+			[type]="type || 'type'"
+			[value]="value"
+			[placeholder]="placeholder"
+			[disabled]="disabled"
+			[required]="required"
+			(input)="onChange(input.value)"
+			(blur)="onTouched()"
+			class="input"
+			[class]="class"
+			#input />
+	</label>
 </div>

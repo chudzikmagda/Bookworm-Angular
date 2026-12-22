@@ -1,7 +1,9 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import { Component, ViewChild, ViewContainerRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { DialogComponent } from '../dialog.component';
 import { DialogService } from './dialog.service';
+import { vi } from 'vitest';
 
 @Component({
 	template: '<ng-template #container></ng-template>',
@@ -25,16 +27,32 @@ describe('DialogService', () => {
 
 		service.openDialog(fixture.componentInstance.container, TestDialogComponent);
 		fixture.detectChanges();
-		expect(document.body.classList.contains('dialog-open')).toBeTrue();
+		expect(document.body.classList.contains('dialog-open')).toBe(true);
+
+		const animationContainer: HTMLElement =
+			fixture.nativeElement.querySelector('.dialog-container');
+		let finishAnimation!: () => void;
+		const animationFinished = new Promise<void>((resolve) => {
+			finishAnimation = resolve;
+		});
+		Object.defineProperty(animationContainer.children[0], 'getAnimations', {
+			configurable: true,
+			value: vi.fn().mockReturnValue([{ finished: animationFinished }]),
+		});
+		Object.defineProperty(animationContainer.children[1], 'getAnimations', {
+			configurable: true,
+			value: vi.fn().mockReturnValue([]),
+		});
 
 		service.closeDialog();
 		fixture.detectChanges();
 		expect(fixture.nativeElement.querySelector('.dialog-wrapper')).not.toBeNull();
 
-		await new Promise((resolve) => setTimeout(resolve, 500));
+		finishAnimation();
+		await new Promise((resolve) => setTimeout(resolve, 0));
 		fixture.detectChanges();
 		expect(fixture.nativeElement.querySelector('c-dialog')).toBeNull();
-		expect(document.body.classList.contains('dialog-open')).toBeFalse();
+		expect(document.body.classList.contains('dialog-open')).toBe(false);
 	});
 
 	it('closes even when no animations are active', async () => {
@@ -43,10 +61,14 @@ describe('DialogService', () => {
 		fixture.detectChanges();
 		service.openDialog(fixture.componentInstance.container, TestDialogComponent);
 		fixture.detectChanges();
-		const elements: NodeListOf<Element> = fixture.nativeElement.querySelectorAll(
-			'.dialog-wrapper, .dialog-bg'
-		);
-		elements.forEach((element) => spyOn(element, 'getAnimations').and.returnValue([]));
+		const animationContainer: HTMLElement =
+			fixture.nativeElement.querySelector('.dialog-container');
+		Array.from(animationContainer.children).forEach((element) => {
+			Object.defineProperty(element, 'getAnimations', {
+				configurable: true,
+				value: vi.fn().mockReturnValue([]),
+			});
+		});
 
 		service.closeDialog();
 		await Promise.resolve();
