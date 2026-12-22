@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { Observable } from 'rxjs';
 import { SectionNames, Quote } from 'src/app/models/models';
@@ -6,12 +6,10 @@ import { ActionsService } from 'src/app/services/actions/actions.service';
 import { StateService } from 'src/app/services/state/state.service';
 
 @Component({
-	selector: 'c-motivational-quote',
-	templateUrl: './motivational-quote.component.html',
-	styleUrl: './motivational-quote.component.scss',
-	standalone: true,
-	imports: [AsyncPipe],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'c-motivational-quote',
+    templateUrl: './motivational-quote.component.html',
+    styleUrl: './motivational-quote.component.scss',
+    imports: [AsyncPipe],
 })
 export class MotivateQuoteComponent implements OnInit {
 	public readonly SECTION_NAME: typeof SectionNames = SectionNames;

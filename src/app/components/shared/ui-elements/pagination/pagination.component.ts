@@ -1,5 +1,4 @@
 import {
-	ChangeDetectionStrategy,
 	Component,
 	EventEmitter,
 	Input,
@@ -8,16 +7,14 @@ import {
 	SimpleChanges,
 } from '@angular/core';
 import { ButtonVariant } from '../button/models/button.models';
-import { CommonModule } from '@angular/common';
+
 import { ButtonComponent } from '../button/button.component';
 
 @Component({
 	selector: 'c-pagination',
 	templateUrl: './pagination.component.html',
 	styleUrl: './pagination.component.scss',
-	standalone: true,
-	imports: [CommonModule, ButtonComponent],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [ButtonComponent],
 })
 export class PaginationComponent implements OnChanges {
 	@Input() public currentPage: number = 0;

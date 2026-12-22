@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { Observable, skip, Subject, takeUntil, tap } from 'rxjs';
 import { ActionsService } from 'src/app/services/actions/actions.service';
@@ -11,12 +11,10 @@ import { StatsComponent } from './components/stats/stats.component';
 import { QuoteComponent } from './components/quote/quote.component';
 
 @Component({
-	selector: 'c-summary',
-	templateUrl: './summary.component.html',
-	styleUrl: './summary.component.scss',
-	standalone: true,
-	imports: [AsyncPipe, BestBookComponent, LastAddedBookComponent, StatsComponent, QuoteComponent],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'c-summary',
+    templateUrl: './summary.component.html',
+    styleUrl: './summary.component.scss',
+    imports: [AsyncPipe, BestBookComponent, LastAddedBookComponent, StatsComponent, QuoteComponent],
 })
 export class SummaryComponent implements OnInit, OnDestroy {
 	public readonly SECTION_NAME: typeof SectionNames = SectionNames;
@@ -30,6 +28,7 @@ export class SummaryComponent implements OnInit, OnDestroy {
 
 	private actionsService: ActionsService = inject(ActionsService);
 	private stateService: StateService = inject(StateService);
+	private changeDetectorRef: ChangeDetectorRef = inject(ChangeDetectorRef);
 
 	public ngOnInit(): void {
 		this.loadData();
@@ -55,6 +54,7 @@ export class SummaryComponent implements OnInit, OnDestroy {
 					this.bestBook = this.setBestBook(books);
 					this.lastAddedBook = this.setLastAddedBook(books);
 					this.stats = this.setStats(books);
+					this.changeDetectorRef.markForCheck();
 				})
 			)
 			.subscribe();

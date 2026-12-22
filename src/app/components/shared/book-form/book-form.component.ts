@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { AbstractControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { BookFormData } from 'src/app/models/models';
 import { BookForm } from './models/book-form.models';
@@ -7,22 +7,12 @@ import { ButtonComponent } from '../ui-elements/button/button.component';
 import { InputComponent } from '../ui-elements/input/input.component';
 import { FormErrorComponent } from './components/form-error/form-error.component';
 import { TextareaComponent } from '../ui-elements/textarea/textarea.component';
-import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'c-book-form',
 	templateUrl: './book-form.component.html',
 	styleUrl: './book-form.component.scss',
-	standalone: true,
-	imports: [
-		CommonModule,
-		ReactiveFormsModule,
-		ButtonComponent,
-		FormErrorComponent,
-		InputComponent,
-		TextareaComponent,
-	],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [ReactiveFormsModule, ButtonComponent, FormErrorComponent, InputComponent, TextareaComponent],
 })
 export class BookFormComponent {
 	@Input() public bookForm: FormGroup<BookForm>;

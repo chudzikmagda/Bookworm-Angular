@@ -1,13 +1,12 @@
 import {
-	ChangeDetectionStrategy,
 	Component,
+	ElementRef,
 	Input,
 	OnDestroy,
 	OnInit,
 	Renderer2,
 	inject,
 } from '@angular/core';
-import { trigger, style, animate, transition } from '@angular/animations';
 import { DialogClasses, DialogVariant } from './models/dialog.models';
 import { DialogService } from './services/dialog.service';
 import { ButtonVariant } from '../button/models/button.models';
@@ -15,28 +14,10 @@ import { CommonModule } from '@angular/common';
 import { ButtonComponent } from '../button/button.component';
 
 @Component({
-	selector: 'c-dialog',
-	templateUrl: './dialog.component.html',
-	styleUrl: './dialog.component.scss',
-	animations: [
-		trigger('fadeInOut', [
-			transition(':enter', [
-				style({ opacity: 0 }),
-				animate('200ms ease-in-out', style({ opacity: 1 })),
-			]),
-			transition(':leave', [animate('200ms ease-in-out', style({ opacity: 0 }))]),
-		]),
-		trigger('slideInOut', [
-			transition(':enter', [
-				style({ transform: 'translateY(100%)' }),
-				animate('500ms ease-in-out', style({ transform: 'translateY(0%)' })),
-			]),
-			transition(':leave', [animate('200ms ease-in-out', style({ transform: 'translateY(100%)' }))]),
-		]),
-	],
-	standalone: true,
-	imports: [CommonModule, ButtonComponent],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'c-dialog',
+    templateUrl: './dialog.component.html',
+    styleUrl: './dialog.component.scss',
+    imports: [CommonModule, ButtonComponent],
 })
 export class DialogComponent implements OnInit, OnDestroy {
 	@Input() public variant!: DialogVariant;
@@ -44,10 +25,23 @@ export class DialogComponent implements OnInit, OnDestroy {
 	public readonly BUTTON_VARIANT: typeof ButtonVariant = ButtonVariant;
 
 	private dialogService: DialogService = inject(DialogService);
+	private element: ElementRef<HTMLElement> = inject(ElementRef);
 	private renderer: Renderer2 = inject(Renderer2);
+	private readonly animateClose = (finish: () => void): void => {
+		const container = this.element.nativeElement.querySelector('.dialog-container');
+		if (!container) {
+			throw new Error('Dialog animation container was not found.');
+		}
+		container.classList.add('dialog-container--leaving');
+		const animations = Array.from(container.children).flatMap((element) =>
+			element.getAnimations().map((animation) => animation.finished)
+		);
+		Promise.allSettled(animations).then(finish);
+	};
 
 	public ngOnInit(): void {
 		this.renderer.addClass(document.body, 'dialog-open');
+		this.dialogService.registerCloseAnimation(this.animateClose);
 	}
 
 	public setClasses(): DialogClasses {
@@ -63,6 +57,7 @@ export class DialogComponent implements OnInit, OnDestroy {
 	}
 
 	public ngOnDestroy(): void {
+		this.dialogService.unregisterCloseAnimation(this.animateClose);
 		this.renderer.removeClass(document.body, 'dialog-open');
 	}
 }

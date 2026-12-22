@@ -1,4 +1,4 @@
-@import '../../../../assets/css/sections.scss';
+@use '../../../../assets/css/sections' as *;
 
 .welcome {
 	@include flex($direction: column);

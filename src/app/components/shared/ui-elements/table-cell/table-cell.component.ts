@@ -1,13 +1,11 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { TableCellClasses, TableCellVariant } from './models/table-cell.models';
 import { CommonModule } from '@angular/common';
 @Component({
-	selector: 'c-table-cell',
-	templateUrl: './table-cell.component.html',
-	styleUrl: './table-cell.component.scss',
-	standalone: true,
-	imports: [CommonModule],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'c-table-cell',
+    templateUrl: './table-cell.component.html',
+    styleUrl: './table-cell.component.scss',
+    imports: [CommonModule],
 })
 export class TableCellComponent implements OnInit {
 	@Input() public editable: boolean = false;

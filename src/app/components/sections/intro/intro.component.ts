@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ViewChild, ViewContainerRef, inject } from '@angular/core';
+import { Component, ViewChild, ViewContainerRef, inject } from '@angular/core';
 import { SectionNames } from 'src/app/models/models';
 import { ActionsService } from 'src/app/services/actions/actions.service';
 import { DialogService } from '../../shared/ui-elements/dialog/services/dialog.service';
@@ -7,12 +7,10 @@ import { ButtonSize, ButtonVariant } from '../../shared/ui-elements/button/model
 import { ButtonComponent } from '../../shared/ui-elements/button/button.component';
 
 @Component({
-	selector: 'c-intro',
-	templateUrl: './intro.component.html',
-	styleUrl: './intro.component.scss',
-	standalone: true,
-	imports: [ButtonComponent],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'c-intro',
+    templateUrl: './intro.component.html',
+    styleUrl: './intro.component.scss',
+    imports: [ButtonComponent],
 })
 export class IntroComponent {
 	@ViewChild('addNewBookDialog', { read: ViewContainerRef }) public addNewBookDialog!: ViewContainerRef;

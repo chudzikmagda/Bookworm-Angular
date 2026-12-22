@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Subject, takeUntil, tap } from 'rxjs';
 import { DialogService } from 'src/app/components/shared/ui-elements/dialog/services/dialog.service';
@@ -11,12 +11,10 @@ import { BookFormComponent } from 'src/app/components/shared/book-form/book-form
 import { DialogComponent } from 'src/app/components/shared/ui-elements/dialog/dialog.component';
 
 @Component({
-	selector: 'c-edit-book',
-	templateUrl: './edit-book.component.html',
-	styleUrl: './edit-book.component.scss',
-	standalone: true,
-	imports: [ReactiveFormsModule, BookFormComponent, DialogComponent],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'c-edit-book',
+    templateUrl: './edit-book.component.html',
+    styleUrl: './edit-book.component.scss',
+    imports: [ReactiveFormsModule, BookFormComponent, DialogComponent],
 })
 export class EditBookComponent implements OnInit, OnDestroy {
 	public readonly DIALOG_VARIANT: typeof DialogVariant = DialogVariant;

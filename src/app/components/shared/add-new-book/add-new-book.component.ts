@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { BookForm } from '../book-form/models/book-form.models';
 import { BookFormService } from '../book-form/services/book-form.service';
@@ -11,12 +11,10 @@ import { DialogComponent } from '../ui-elements/dialog/dialog.component';
 import { BookFormComponent } from '../book-form/book-form.component';
 
 @Component({
-	selector: 'c-add-new-book',
-	templateUrl: './add-new-book.component.html',
-	styleUrl: './add-new-book.component.scss',
-	standalone: true,
-	imports: [BookFormComponent, DialogComponent],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'c-add-new-book',
+    templateUrl: './add-new-book.component.html',
+    styleUrl: './add-new-book.component.scss',
+    imports: [BookFormComponent, DialogComponent],
 })
 export class AddNewBookComponent implements OnInit, OnDestroy {
 	public readonly DIALOG_VARIANT: typeof DialogVariant = DialogVariant;

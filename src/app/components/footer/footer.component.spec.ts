@@ -12,6 +12,7 @@ describe('FooterComponent', () => {
 	let fakeActionService: jasmine.SpyObj<ActionsService>;
 
 	beforeEach(() => {
+		fakeActionService = jasmine.createSpyObj('ActionsService', []);
 		TestBed.configureTestingModule({
 			declarations: [FooterComponent, LogotypeComponent, GoToTopComponent, ButtonComponent],
 			providers: [

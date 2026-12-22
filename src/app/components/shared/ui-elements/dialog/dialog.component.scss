@@ -1,4 +1,4 @@
-@import '../../../../../assets/css/global-styles-components.scss';
+@use '../../../../../assets/css/global-styles-components' as *;
 $dialog-shadow-color: rgba($color-primary, 0.3);
 
 .dialog-bg {
@@ -10,6 +10,7 @@ $dialog-shadow-color: rgba($color-primary, 0.3);
 	background-color: rgba($color-primary, 0.6);
 	overflow-y: hidden;
 	z-index: 999;
+	animation: dialog-fade-in 200ms ease-in-out;
 }
 
 .dialog-wrapper {
@@ -20,10 +21,41 @@ $dialog-shadow-color: rgba($color-primary, 0.3);
 	height: 100vh;
 	z-index: 1000;
 	overflow-y: auto;
+	animation: dialog-slide-in 500ms ease-in-out;
 
 	@include from-desktop {
 		@include flex;
 	}
+}
+
+.dialog-container--leaving {
+	.dialog-wrapper {
+		animation: dialog-slide-out 200ms ease-in-out forwards;
+	}
+
+	.dialog-bg {
+		animation: dialog-fade-out 200ms ease-in-out forwards;
+	}
+}
+
+@keyframes dialog-slide-in {
+	from { transform: translateY(100%); }
+	to { transform: translateY(0); }
+}
+
+@keyframes dialog-slide-out {
+	from { transform: translateY(0); }
+	to { transform: translateY(100%); }
+}
+
+@keyframes dialog-fade-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes dialog-fade-out {
+	from { opacity: 1; }
+	to { opacity: 0; }
 }
 
 .dialog {

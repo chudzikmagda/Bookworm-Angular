@@ -1,5 +1,4 @@
 import {
-	ChangeDetectionStrategy,
 	Component,
 	OnDestroy,
 	OnInit,
@@ -19,12 +18,10 @@ import { TableComponent } from './components/table/table.component';
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
 
 @Component({
-	selector: 'c-books',
-	templateUrl: './books.component.html',
-	styleUrl: './books.component.scss',
-	standalone: true,
-	imports: [AsyncPipe, PaginationComponent, TableComponent, SearchBarComponent],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'c-books',
+    templateUrl: './books.component.html',
+    styleUrl: './books.component.scss',
+    imports: [AsyncPipe, PaginationComponent, TableComponent, SearchBarComponent],
 })
 export class BooksComponent implements OnInit, OnDestroy {
 	@ViewChild('editBookDialog', { read: ViewContainerRef }) public editBookDialog!: ViewContainerRef;

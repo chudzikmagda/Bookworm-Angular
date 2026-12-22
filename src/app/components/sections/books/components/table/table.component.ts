@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { ButtonComponent } from 'src/app/components/shared/ui-elements/button/button.component';
 import { ButtonVariant } from 'src/app/components/shared/ui-elements/button/models/button.models';
@@ -7,12 +7,10 @@ import { BookData } from 'src/app/models/models';
 import { TableCellComponent } from 'src/app/components/shared/ui-elements/table-cell/table-cell.component';
 
 @Component({
-	selector: 'c-table',
-	templateUrl: './table.component.html',
-	styleUrl: './table.component.scss',
-	standalone: true,
-	imports: [DecimalPipe, ButtonComponent, TableCellComponent],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'c-table',
+    templateUrl: './table.component.html',
+    styleUrl: './table.component.scss',
+    imports: [DecimalPipe, ButtonComponent, TableCellComponent],
 })
 export class TableComponent {
 	@Input() public books: BookData[];

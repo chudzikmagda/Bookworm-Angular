@@ -9,7 +9,8 @@
 				<i class="fa-regular fa-circle-left"></i>
 			</c-button>
 		</li>
-		<li *ngFor="let page of pages" class="pagination__item">
+		@for (page of pages; track page) {
+		<li class="pagination__item">
 			<a
 				[class.pagination__currentPage]="page === currentPage"
 				tabindex="0"
@@ -18,6 +19,7 @@
 				{{ page }}</a
 			>
 		</li>
+		}
 		<li>
 			<c-button
 				[attr.aria-disabled]="currentPage === totalPages"
