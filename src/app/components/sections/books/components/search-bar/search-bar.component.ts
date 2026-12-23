@@ -1,11 +1,4 @@
-import {
-	Component,
-	OnInit,
-	Input,
-	Output,
-	EventEmitter,
-	inject,
-} from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, inject } from '@angular/core';
 import {
 	FormGroup,
 	FormControl,
@@ -19,10 +12,10 @@ import { InputComponent } from 'src/app/components/shared/ui-elements/input/inpu
 import { BookData } from 'src/app/models/models';
 
 @Component({
-    selector: 'c-search-bar',
-    templateUrl: './search-bar.component.html',
-    styleUrl: './search-bar.component.scss',
-    imports: [ReactiveFormsModule, ButtonComponent, InputComponent],
+	selector: 'c-search-bar',
+	templateUrl: './search-bar.component.html',
+	styleUrl: './search-bar.component.scss',
+	imports: [ReactiveFormsModule, ButtonComponent, InputComponent],
 })
 export class SearchBarComponent implements OnInit {
 	@Input() public books: BookData[] = [];

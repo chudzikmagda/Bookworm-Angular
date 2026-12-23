@@ -11,10 +11,10 @@ import { DialogComponent } from '../ui-elements/dialog/dialog.component';
 import { BookFormComponent } from '../book-form/book-form.component';
 
 @Component({
-    selector: 'c-add-new-book',
-    templateUrl: './add-new-book.component.html',
-    styleUrl: './add-new-book.component.scss',
-    imports: [BookFormComponent, DialogComponent],
+	selector: 'c-add-new-book',
+	templateUrl: './add-new-book.component.html',
+	styleUrl: './add-new-book.component.scss',
+	imports: [BookFormComponent, DialogComponent],
 })
 export class AddNewBookComponent implements OnInit, OnDestroy {
 	public readonly DIALOG_VARIANT: typeof DialogVariant = DialogVariant;

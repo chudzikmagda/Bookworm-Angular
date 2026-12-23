@@ -10,6 +10,6 @@ export type BookForm = {
 };
 
 export enum BookFormErrors {
-	'REQUIRED' = 'This field is required.',
-	'MIN_LENGTH' = 'Value is too short. A minimum length is 2.',
+	REQUIRED = 'This field is required.',
+	MIN_LENGTH = 'Value is too short. A minimum length is 2.',
 }

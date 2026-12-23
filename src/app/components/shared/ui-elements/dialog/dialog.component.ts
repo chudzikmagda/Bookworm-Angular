@@ -1,12 +1,4 @@
-import {
-	Component,
-	ElementRef,
-	Input,
-	OnDestroy,
-	OnInit,
-	Renderer2,
-	inject,
-} from '@angular/core';
+import { Component, ElementRef, Input, OnDestroy, OnInit, Renderer2, inject } from '@angular/core';
 import { DialogClasses, DialogVariant } from './models/dialog.models';
 import { DialogService } from './services/dialog.service';
 import { ButtonVariant } from '../button/models/button.models';
@@ -14,10 +6,10 @@ import { CommonModule } from '@angular/common';
 import { ButtonComponent } from '../button/button.component';
 
 @Component({
-    selector: 'c-dialog',
-    templateUrl: './dialog.component.html',
-    styleUrl: './dialog.component.scss',
-    imports: [CommonModule, ButtonComponent],
+	selector: 'c-dialog',
+	templateUrl: './dialog.component.html',
+	styleUrl: './dialog.component.scss',
+	imports: [CommonModule, ButtonComponent],
 })
 export class DialogComponent implements OnInit, OnDestroy {
 	@Input() public variant!: DialogVariant;
@@ -33,8 +25,8 @@ export class DialogComponent implements OnInit, OnDestroy {
 			throw new Error('Dialog animation container was not found.');
 		}
 		container.classList.add('dialog-container--leaving');
-		const animations = Array.from(container.children).flatMap((element) =>
-			element.getAnimations().map((animation) => animation.finished)
+		const animations = Array.from(container.children).flatMap(element =>
+			element.getAnimations().map(animation => animation.finished)
 		);
 		Promise.allSettled(animations).then(finish);
 	};

@@ -50,7 +50,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
 		const plants = [
 			...rootGroups.slice(0, 6),
 			...rootGroups.slice(29, 47),
-			...rootElements.filter((element) => element.localName === 'polygon'),
+			...rootElements.filter(element => element.localName === 'polygon'),
 		];
 		const person = rootGroups.slice(21, 29);
 		const floatingBookParts = Array.from(rootGroups[47].children);
@@ -131,7 +131,7 @@ export class IntroComponent implements AfterViewInit, OnDestroy {
 
 	public ngOnDestroy(): void {
 		this.animation?.kill();
-		this.floatingAnimations.forEach((animation) => animation.kill());
+		this.floatingAnimations.forEach(animation => animation.kill());
 	}
 
 	public goToSummary(): void {

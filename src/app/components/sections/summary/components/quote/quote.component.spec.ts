@@ -27,15 +27,17 @@ describe('QuoteComponent', () => {
 	});
 
 	it('should display a quote content', () => {
-		const quoteContent: string = fixture.debugElement.query(By.css('.quote__paragraph')).nativeElement
-			.textContent.trim();
+		const quoteContent: string = fixture.debugElement
+			.query(By.css('.quote__paragraph'))
+			.nativeElement.textContent.trim();
 
 		expect(quoteContent).toBe(fakeQuote().content);
 	});
 
 	it('should display an author of quote', () => {
-		const quoteAuthor: string = fixture.debugElement.query(By.css('.quote__source')).nativeElement
-			.textContent.trim();
+		const quoteAuthor: string = fixture.debugElement
+			.query(By.css('.quote__source'))
+			.nativeElement.textContent.trim();
 
 		expect(quoteAuthor).toBe('— ' + fakeQuote().author + ' —');
 	});
