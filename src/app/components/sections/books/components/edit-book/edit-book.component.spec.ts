@@ -78,9 +78,7 @@ describe('EditBookComponent', () => {
 		component.ngOnInit();
 		component.editBook(fakeUpdatedBook());
 
-		expect(fakeActionsService.updateBook).toHaveBeenCalledWith(
-			expectedUpdatedBook() as unknown as BookData
-		);
+		expect(fakeActionsService.updateBook).toHaveBeenCalledWith(expectedUpdatedBook(date));
 		expect(fakeDialogService.closeDialog).toHaveBeenCalledTimes(1);
 	});
 
@@ -147,7 +145,7 @@ describe('EditBookComponent', () => {
 		};
 	};
 
-	const expectedUpdatedBook = (): BookFormData => {
-		return { ...fakeEditedBook(), ...fakeUpdatedBook(), date_edit: '01/04/2023' } as BookFormData;
+	const expectedUpdatedBook = (date: Date): BookData => {
+		return { ...fakeEditedBook(), ...fakeUpdatedBook(), date_edit: date.toLocaleDateString() };
 	};
 });

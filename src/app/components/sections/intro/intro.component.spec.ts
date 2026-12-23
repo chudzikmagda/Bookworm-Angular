@@ -59,15 +59,19 @@ describe('IntroComponent', () => {
 			const personTween = tweens.find(tween => tween.targets().includes(groups[24]));
 			const bookTweens = books.map(book => tweens.find(tween => tween.targets().includes(book[0])));
 
-			expect(personTween).toBeDefined();
+			expect(personTween !== undefined).toBe(true);
 			expect(bookTweens.every(tween => tween !== undefined)).toBe(true);
-			books.forEach((book, index) => expect(bookTweens[index]?.targets()).toEqual(book));
+			books.forEach((book, index) => {
+				const targets = bookTweens[index]!.targets();
+				expect(targets.length).toBe(book.length);
+				expect(book.every((part, partIndex) => targets[partIndex] === part)).toBe(true);
+			});
 			expect(bookTweens[0]!.startTime()).toBeGreaterThanOrEqual(personTween!.endTime());
 			expect(bookTweens[1]!.startTime()).toBeGreaterThanOrEqual(bookTweens[0]!.endTime());
 			expect(bookTweens[2]!.startTime()).toBeGreaterThanOrEqual(bookTweens[1]!.endTime());
 
 			const plantTween = tweens.find(tween => tween.targets().includes(groups[29]));
-			expect(plantTween?.targets()).toContain(illustration.querySelector(':scope > polygon'));
+			expect(plantTween?.targets().includes(illustration.querySelector(':scope > polygon'))).toBe(true);
 		} finally {
 			animatedFixture.destroy();
 			timelineSpy.mockRestore();
