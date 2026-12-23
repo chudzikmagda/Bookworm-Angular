@@ -3,7 +3,7 @@
 		<c-stats [stats]="stats"></c-stats>
 		<c-best-book [bestBook]="bestBook"></c-best-book>
 		@if (quote$ | async; as quote) {
-		<c-quote [quote]="quote"></c-quote>
+			<c-quote [quote]="quote"></c-quote>
 		}
 		<c-last-added-book [lastAddedBook]="lastAddedBook"></c-last-added-book>
 	</div>

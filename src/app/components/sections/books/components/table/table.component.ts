@@ -7,10 +7,10 @@ import { BookData } from 'src/app/models/models';
 import { TableCellComponent } from 'src/app/components/shared/ui-elements/table-cell/table-cell.component';
 
 @Component({
-    selector: 'c-table',
-    templateUrl: './table.component.html',
-    styleUrl: './table.component.scss',
-    imports: [DecimalPipe, ButtonComponent, TableCellComponent],
+	selector: 'c-table',
+	templateUrl: './table.component.html',
+	styleUrl: './table.component.scss',
+	imports: [DecimalPipe, ButtonComponent, TableCellComponent],
 })
 export class TableComponent {
 	@Input() public books: BookData[];

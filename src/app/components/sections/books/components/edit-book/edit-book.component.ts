@@ -11,10 +11,10 @@ import { BookFormComponent } from 'src/app/components/shared/book-form/book-form
 import { DialogComponent } from 'src/app/components/shared/ui-elements/dialog/dialog.component';
 
 @Component({
-    selector: 'c-edit-book',
-    templateUrl: './edit-book.component.html',
-    styleUrl: './edit-book.component.scss',
-    imports: [ReactiveFormsModule, BookFormComponent, DialogComponent],
+	selector: 'c-edit-book',
+	templateUrl: './edit-book.component.html',
+	styleUrl: './edit-book.component.scss',
+	imports: [ReactiveFormsModule, BookFormComponent, DialogComponent],
 })
 export class EditBookComponent implements OnInit, OnDestroy {
 	public readonly DIALOG_VARIANT: typeof DialogVariant = DialogVariant;

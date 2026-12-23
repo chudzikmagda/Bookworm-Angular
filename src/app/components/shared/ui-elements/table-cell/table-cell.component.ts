@@ -2,10 +2,10 @@ import { Component, Input, OnInit } from '@angular/core';
 import { TableCellClasses, TableCellVariant } from './models/table-cell.models';
 import { CommonModule } from '@angular/common';
 @Component({
-    selector: 'c-table-cell',
-    templateUrl: './table-cell.component.html',
-    styleUrl: './table-cell.component.scss',
-    imports: [CommonModule],
+	selector: 'c-table-cell',
+	templateUrl: './table-cell.component.html',
+	styleUrl: './table-cell.component.scss',
+	imports: [CommonModule],
 })
 export class TableCellComponent implements OnInit {
 	@Input() public editable: boolean = false;

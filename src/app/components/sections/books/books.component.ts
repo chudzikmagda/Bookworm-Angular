@@ -1,11 +1,4 @@
-import {
-	Component,
-	OnDestroy,
-	OnInit,
-	ViewChild,
-	ViewContainerRef,
-	inject,
-} from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ViewContainerRef, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { Observable, Subject, takeUntil, tap } from 'rxjs';
 import { ActionsService } from 'src/app/services/actions/actions.service';
@@ -18,10 +11,10 @@ import { TableComponent } from './components/table/table.component';
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
 
 @Component({
-    selector: 'c-books',
-    templateUrl: './books.component.html',
-    styleUrl: './books.component.scss',
-    imports: [AsyncPipe, PaginationComponent, TableComponent, SearchBarComponent],
+	selector: 'c-books',
+	templateUrl: './books.component.html',
+	styleUrl: './books.component.scss',
+	imports: [AsyncPipe, PaginationComponent, TableComponent, SearchBarComponent],
 })
 export class BooksComponent implements OnInit, OnDestroy {
 	@ViewChild('editBookDialog', { read: ViewContainerRef }) public editBookDialog!: ViewContainerRef;

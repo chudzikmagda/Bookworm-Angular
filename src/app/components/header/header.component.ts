@@ -6,10 +6,10 @@ import { ButtonComponent } from '../shared/ui-elements/button/button.component';
 import { LogotypeComponent } from '../shared/ui-elements/logotype/logotype.component';
 
 @Component({
-    selector: 'c-header',
-    templateUrl: './header.component.html',
-    styleUrl: './header.component.scss',
-    imports: [ButtonComponent, LogotypeComponent],
+	selector: 'c-header',
+	templateUrl: './header.component.html',
+	styleUrl: './header.component.scss',
+	imports: [ButtonComponent, LogotypeComponent],
 })
 export class HeaderComponent {
 	@ViewChild('addNewBookDialog', { read: ViewContainerRef }) public addNewBookDialog!: ViewContainerRef;

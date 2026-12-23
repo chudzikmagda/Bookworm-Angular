@@ -9,7 +9,10 @@ button {
 	outline: 0;
 	border: 2px solid;
 	border-radius: $border-radius;
-	transition: background-color 0.7s, color 0.5s, border-color 0.7s ease-in-out;
+	transition:
+		background-color 0.7s,
+		color 0.5s,
+		border-color 0.7s ease-in-out;
 
 	&:hover {
 		cursor: pointer;

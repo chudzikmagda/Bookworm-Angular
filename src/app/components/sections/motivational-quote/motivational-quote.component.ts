@@ -6,10 +6,10 @@ import { ActionsService } from 'src/app/services/actions/actions.service';
 import { StateService } from 'src/app/services/state/state.service';
 
 @Component({
-    selector: 'c-motivational-quote',
-    templateUrl: './motivational-quote.component.html',
-    styleUrl: './motivational-quote.component.scss',
-    imports: [AsyncPipe],
+	selector: 'c-motivational-quote',
+	templateUrl: './motivational-quote.component.html',
+	styleUrl: './motivational-quote.component.scss',
+	imports: [AsyncPipe],
 })
 export class MotivateQuoteComponent implements OnInit {
 	public readonly SECTION_NAME: typeof SectionNames = SectionNames;

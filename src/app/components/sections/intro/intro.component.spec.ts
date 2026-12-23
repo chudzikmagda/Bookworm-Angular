@@ -52,21 +52,21 @@ describe('IntroComponent', () => {
 			animatedFixture.detectChanges();
 			const timeline = timelineSpy.mock.results[0].value;
 			const illustration: SVGSVGElement = animatedFixture.nativeElement.querySelector('.hero-img svg');
-			const groups = Array.from(illustration.children).filter((element) => element.localName === 'g');
+			const groups = Array.from(illustration.children).filter(element => element.localName === 'g');
 			const bookParts = Array.from(groups[47].children);
 			const books = [bookParts.slice(0, 19), bookParts.slice(19, 36), bookParts.slice(36, 37)];
 			const tweens = timeline.getChildren(false, true, false) as gsap.core.Tween[];
-			const personTween = tweens.find((tween) => tween.targets().includes(groups[24]));
-			const bookTweens = books.map((book) => tweens.find((tween) => tween.targets().includes(book[0])));
+			const personTween = tweens.find(tween => tween.targets().includes(groups[24]));
+			const bookTweens = books.map(book => tweens.find(tween => tween.targets().includes(book[0])));
 
 			expect(personTween).toBeDefined();
-			expect(bookTweens.every((tween) => tween !== undefined)).toBe(true);
+			expect(bookTweens.every(tween => tween !== undefined)).toBe(true);
 			books.forEach((book, index) => expect(bookTweens[index]?.targets()).toEqual(book));
 			expect(bookTweens[0]!.startTime()).toBeGreaterThanOrEqual(personTween!.endTime());
 			expect(bookTweens[1]!.startTime()).toBeGreaterThanOrEqual(bookTweens[0]!.endTime());
 			expect(bookTweens[2]!.startTime()).toBeGreaterThanOrEqual(bookTweens[1]!.endTime());
 
-			const plantTween = tweens.find((tween) => tween.targets().includes(groups[29]));
+			const plantTween = tweens.find(tween => tween.targets().includes(groups[29]));
 			expect(plantTween?.targets()).toContain(illustration.querySelector(':scope > polygon'));
 		} finally {
 			animatedFixture.destroy();

@@ -10,15 +10,15 @@
 			</c-button>
 		</li>
 		@for (page of pages; track page) {
-		<li class="pagination__item">
-			<a
-				[class.pagination__currentPage]="page === currentPage"
-				tabindex="0"
-				(click)="onGoToChange(page)"
-				(keyup.enter)="onGoToChange(page)">
-				{{ page }}</a
-			>
-		</li>
+			<li class="pagination__item">
+				<a
+					[class.pagination__currentPage]="page === currentPage"
+					tabindex="0"
+					(click)="onGoToChange(page)"
+					(keyup.enter)="onGoToChange(page)">
+					{{ page }}</a
+				>
+			</li>
 		}
 		<li>
 			<c-button

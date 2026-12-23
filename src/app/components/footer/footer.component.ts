@@ -4,10 +4,10 @@ import { GoToTopComponent } from './components/go-to-top/go-to-top.component';
 import { LogotypeComponent } from '../shared/ui-elements/logotype/logotype.component';
 
 @Component({
-    selector: 'c-footer',
-    templateUrl: './footer.component.html',
-    styleUrl: './footer.component.scss',
-    imports: [GoToTopComponent, LogotypeComponent],
+	selector: 'c-footer',
+	templateUrl: './footer.component.html',
+	styleUrl: './footer.component.scss',
+	imports: [GoToTopComponent, LogotypeComponent],
 })
 export class FooterComponent {
 	public readonly LOGOTYPE_VERSION: typeof LogotypeVersion = LogotypeVersion;

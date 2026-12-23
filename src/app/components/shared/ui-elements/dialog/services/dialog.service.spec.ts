@@ -1,9 +1,8 @@
-import { beforeEach, describe, expect, it } from 'vitest';
 import { Component, ViewChild, ViewContainerRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { describe, expect, it, vi } from 'vitest';
 import { DialogComponent } from '../dialog.component';
 import { DialogService } from './dialog.service';
-import { vi } from 'vitest';
 
 @Component({
 	template: '<ng-template #container></ng-template>',
@@ -29,10 +28,9 @@ describe('DialogService', () => {
 		fixture.detectChanges();
 		expect(document.body.classList.contains('dialog-open')).toBe(true);
 
-		const animationContainer: HTMLElement =
-			fixture.nativeElement.querySelector('.dialog-container');
+		const animationContainer: HTMLElement = fixture.nativeElement.querySelector('.dialog-container');
 		let finishAnimation!: () => void;
-		const animationFinished = new Promise<void>((resolve) => {
+		const animationFinished = new Promise<void>(resolve => {
 			finishAnimation = resolve;
 		});
 		Object.defineProperty(animationContainer.children[0], 'getAnimations', {
@@ -49,7 +47,7 @@ describe('DialogService', () => {
 		expect(fixture.nativeElement.querySelector('.dialog-wrapper')).not.toBeNull();
 
 		finishAnimation();
-		await new Promise((resolve) => setTimeout(resolve, 0));
+		await new Promise(resolve => setTimeout(resolve, 0));
 		fixture.detectChanges();
 		expect(fixture.nativeElement.querySelector('c-dialog')).toBeNull();
 		expect(document.body.classList.contains('dialog-open')).toBe(false);
@@ -61,9 +59,8 @@ describe('DialogService', () => {
 		fixture.detectChanges();
 		service.openDialog(fixture.componentInstance.container, TestDialogComponent);
 		fixture.detectChanges();
-		const animationContainer: HTMLElement =
-			fixture.nativeElement.querySelector('.dialog-container');
-		Array.from(animationContainer.children).forEach((element) => {
+		const animationContainer: HTMLElement = fixture.nativeElement.querySelector('.dialog-container');
+		Array.from(animationContainer.children).forEach(element => {
 			Object.defineProperty(element, 'getAnimations', {
 				configurable: true,
 				value: vi.fn().mockReturnValue([]),

@@ -11,10 +11,10 @@ import { StatsComponent } from './components/stats/stats.component';
 import { QuoteComponent } from './components/quote/quote.component';
 
 @Component({
-    selector: 'c-summary',
-    templateUrl: './summary.component.html',
-    styleUrl: './summary.component.scss',
-    imports: [AsyncPipe, BestBookComponent, LastAddedBookComponent, StatsComponent, QuoteComponent],
+	selector: 'c-summary',
+	templateUrl: './summary.component.html',
+	styleUrl: './summary.component.scss',
+	imports: [AsyncPipe, BestBookComponent, LastAddedBookComponent, StatsComponent, QuoteComponent],
 })
 export class SummaryComponent implements OnInit, OnDestroy {
 	public readonly SECTION_NAME: typeof SectionNames = SectionNames;

@@ -41,7 +41,8 @@ describe('BookFormComponent', () => {
 		const heading: string = fixture.debugElement
 			.query(By.css('.book-form__heading'))
 			.nativeElement.textContent.trim();
-		const submitButton: string = fixture.debugElement.queryAll(By.directive(ButtonComponent))[1]
+		const submitButton: string = fixture.debugElement
+			.queryAll(By.directive(ButtonComponent))[1]
 			.nativeElement.textContent.trim();
 		const form: DebugElement = fixture.debugElement.query(By.css('form'));
 

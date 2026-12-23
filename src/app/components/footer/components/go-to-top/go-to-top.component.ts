@@ -4,10 +4,10 @@ import { ButtonVariant } from 'src/app/components/shared/ui-elements/button/mode
 import { ActionsService } from 'src/app/services/actions/actions.service';
 
 @Component({
-    selector: 'c-go-to-top',
-    templateUrl: './go-to-top.component.html',
-    styleUrl: './go-to-top.component.scss',
-    imports: [ButtonComponent],
+	selector: 'c-go-to-top',
+	templateUrl: './go-to-top.component.html',
+	styleUrl: './go-to-top.component.scss',
+	imports: [ButtonComponent],
 })
 export class GoToTopComponent {
 	public readonly BUTTON_VARIANT: typeof ButtonVariant = ButtonVariant;

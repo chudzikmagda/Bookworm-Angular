@@ -3,10 +3,10 @@ import { ButtonClasses, ButtonSize, ButtonVariant } from './models/button.models
 import { CommonModule } from '@angular/common';
 
 @Component({
-    selector: 'c-button',
-    templateUrl: './button.component.html',
-    styleUrl: './button.component.scss',
-    imports: [CommonModule],
+	selector: 'c-button',
+	templateUrl: './button.component.html',
+	styleUrl: './button.component.scss',
+	imports: [CommonModule],
 })
 export class ButtonComponent {
 	@Input() public click: void;
