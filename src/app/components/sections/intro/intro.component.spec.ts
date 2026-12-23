@@ -7,6 +7,7 @@ import { MockComponents } from 'ng-mocks';
 import { ButtonComponent } from '../../shared/ui-elements/button/button.component';
 import { SectionNames } from 'src/app/models/models';
 import { vi } from 'vitest';
+import { gsap } from 'gsap';
 
 describe('IntroComponent', () => {
 	let component: IntroComponent;
@@ -33,6 +34,45 @@ describe('IntroComponent', () => {
 
 	it('should create IntroComponent', () => {
 		expect(component).toBeTruthy();
+	});
+
+	it('should render the illustration as inline SVG paths', () => {
+		const illustration: SVGSVGElement | null = fixture.nativeElement.querySelector('.hero-img svg');
+
+		expect(illustration).not.toBeNull();
+		expect(illustration?.querySelectorAll('path').length).toBeGreaterThan(0);
+	});
+
+	it('reveals each complete left-side book after the person', () => {
+		vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }));
+		const timelineSpy = vi.spyOn(gsap, 'timeline');
+		const animatedFixture = TestBed.createComponent(IntroComponent);
+
+		try {
+			animatedFixture.detectChanges();
+			const timeline = timelineSpy.mock.results[0].value;
+			const illustration: SVGSVGElement = animatedFixture.nativeElement.querySelector('.hero-img svg');
+			const groups = Array.from(illustration.children).filter((element) => element.localName === 'g');
+			const bookParts = Array.from(groups[47].children);
+			const books = [bookParts.slice(0, 19), bookParts.slice(19, 36), bookParts.slice(36, 37)];
+			const tweens = timeline.getChildren(false, true, false) as gsap.core.Tween[];
+			const personTween = tweens.find((tween) => tween.targets().includes(groups[24]));
+			const bookTweens = books.map((book) => tweens.find((tween) => tween.targets().includes(book[0])));
+
+			expect(personTween).toBeDefined();
+			expect(bookTweens.every((tween) => tween !== undefined)).toBe(true);
+			books.forEach((book, index) => expect(bookTweens[index]?.targets()).toEqual(book));
+			expect(bookTweens[0]!.startTime()).toBeGreaterThanOrEqual(personTween!.endTime());
+			expect(bookTweens[1]!.startTime()).toBeGreaterThanOrEqual(bookTweens[0]!.endTime());
+			expect(bookTweens[2]!.startTime()).toBeGreaterThanOrEqual(bookTweens[1]!.endTime());
+
+			const plantTween = tweens.find((tween) => tween.targets().includes(groups[29]));
+			expect(plantTween?.targets()).toContain(illustration.querySelector(':scope > polygon'));
+		} finally {
+			animatedFixture.destroy();
+			timelineSpy.mockRestore();
+			vi.unstubAllGlobals();
+		}
 	});
 
 	it('should set section name', () => {
